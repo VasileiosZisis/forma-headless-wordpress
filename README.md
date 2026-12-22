@@ -1,8 +1,16 @@
 # FORMA — Architecture & Interiors
 
-A local portfolio demonstration for a headless WordPress and Next.js service. FORMA, its studio and its four architectural projects are fictional. The photographs are generated illustrations of design concepts. The journal includes four original articles.
+A responsive architecture portfolio built with headless WordPress and Next.js. FORMA is a fictional studio. Its four projects are unbuilt design concepts illustrated with generated imagery, and its journal contains four original articles.
 
-The root Next.js 16 App Router app uses React, TypeScript, Tailwind CSS 4 and locally served Manrope and Cormorant Garamond. Docker Compose runs WordPress and MariaDB on a dedicated local network. The theme-independent `forma-content` plugin registers Projects and ACF Free fields. WordPress supplies the native page, posts, project content and images through its public REST API.
+![FORMA desktop homepage with the Copper project button and courtyard hero](docs/screenshots/home-hero-desktop.png)
+
+## What it demonstrates
+
+- An editorial homepage, projects index and journal, with reusable detail pages for individual projects and articles.
+- WordPress editing for homepage copy and imagery, project metadata and featured selection, and journal content.
+- Responsive layouts, keyboard navigation, optimized images, page metadata and a sitemap.
+
+The Next.js 16 App Router frontend uses React, TypeScript and Tailwind CSS 4. Docker Compose runs WordPress and MariaDB locally. The theme-independent `forma-content` plugin registers Projects and ACF Free fields. Next.js reads published pages, posts, projects and media from the WordPress REST API at request time, with approximately 60-second revalidation.
 
 ## Start locally
 
@@ -45,6 +53,8 @@ npm run start
 
 With the production server running, use `npm run smoke` in a second terminal. The test visits all five templates at desktop, tablet and mobile widths, follows navigation, checks images and metadata, and runs an axe scan at desktop and mobile widths. Set `FORMA_SCREENSHOTS=docs/screenshots` to save browser captures. On PowerShell use `$env:FORMA_SCREENSHOTS = 'docs/screenshots'`.
 
+The [verification workflow](.github/workflows/verify.yml) runs `npm ci`, ESLint, TypeScript and the production build on GitHub Actions. A running CMS is needed to browse the site. Request-time CMS reads let the production build run independently.
+
 For a refresh check, open the production homepage once, change and publish the ACF hero headline in WordPress, then reload after about 60 seconds. The first request after expiry can serve the previous value while it triggers a background refresh. Reload a few seconds later to see the published edit. Restore the original heading after the check. The same REST cache applies to page, project and journal content.
 
 ## Environment
@@ -62,6 +72,8 @@ For a refresh check, open the production homepage once, change and publish the A
 Collections fetch up to 100 published items each. The contact link uses the reserved demonstration address `hello@forma.example`, which has no live mailbox. A public deployment would need persistent, publicly reachable WordPress media and frontend origins. The demo has no deployment configuration.
 
 [Asset provenance](docs/asset-credits.md)
+
+The [four gallery compositions](docs/fiverr-gallery/) use the genuine browser captures below. To regenerate them, install the Playwright Chromium browser as shown above and run `node scripts/compose-gallery.mjs`.
 
 | Review screenshots | Desktop | Mobile |
 | --- | --- | --- |
