@@ -29,7 +29,7 @@ export default async function HomePage() {
           <div className="hero-copy">
             <h1>{home.hero_headline || 'FORMA'}</h1>
             {home.hero_introduction && <p>{home.hero_introduction}</p>}
-            <Link href="/projects" className="button">Explore projects <span aria-hidden="true">↗</span></Link>
+            <Link href="/projects" className="button button-accent">Explore projects <span aria-hidden="true">↗</span></Link>
           </div>
           <Photograph photo={home.photo} sizes="(max-width: 720px) 100vw, (max-width: 1440px) 50vw, 720px" priority className="hero-photo" />
         </div>
@@ -59,7 +59,7 @@ export default async function HomePage() {
           <h2>{home.contact_heading || 'Contact'}</h2>
           <div>
             {home.contact_description && <p>{home.contact_description}</p>}
-            {home.contact_email && home.contact_label && <a className="button" href={`mailto:${home.contact_email}`}>{home.contact_label} <span aria-hidden="true">↗</span></a>}
+            {home.contact_email && home.contact_label && <a className="button button-accent" href={`mailto:${home.contact_email}`}>{home.contact_label} <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
       </section>

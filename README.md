@@ -27,6 +27,8 @@ The seed installs ACF Free, imports eight images into Media, adds the Home page,
 
 ## Edit and verify
 
+Expand **Meta Boxes** below the WordPress editor canvas to view the ACF fields. The panel also opens with Enter when the control has keyboard focus.
+
 - **Pages → Home** controls the hero, studio and contact copy and hero photograph. Keep this page’s slug as `home`.
 - **Projects** controls title, excerpt, featured image, body blocks and editorial metadata. The featured switch selects the first two eligible projects for the homepage.
 - **Posts** controls journal articles, category, publication date and featured image. The homepage selects the two newest published articles.
@@ -57,11 +59,16 @@ For a refresh check, open the production homepage once, change and publish the A
 
 ## Scope
 
-Collections fetch up to 100 published items each. The contact link uses a reserved example address. A public deployment would need persistent, publicly reachable WordPress media and frontend origins. The demo has no deployment configuration.
+Collections fetch up to 100 published items each. The contact link uses the reserved demonstration address `hello@forma.example`, which has no live mailbox. A public deployment would need persistent, publicly reachable WordPress media and frontend origins. The demo has no deployment configuration.
 
 [Asset provenance](docs/asset-credits.md)
 
 | Review screenshots | Desktop | Mobile |
 | --- | --- | --- |
 | Homepage | [1440 px](docs/screenshots/home-desktop.png) | [390 px](docs/screenshots/home-mobile.png) |
+| Projects listing | [1440 px](docs/screenshots/projects-desktop.png) | |
 | Project detail | [1440 px](docs/screenshots/project-desktop.png) | [390 px](docs/screenshots/project-mobile.png) |
+| Journal listing | [1440 px](docs/screenshots/journal-desktop.png) | |
+| Journal article | [1440 px](docs/screenshots/article-desktop.png) | [390 px](docs/screenshots/article-mobile.png) |
+| WordPress project editor | [Project ACF fields](docs/screenshots/wordpress-project.png) | |
+| WordPress homepage editor | [Homepage ACF fields](docs/screenshots/wordpress-home.png) | |
